@@ -1,83 +1,38 @@
 # TasaVzla
 
-Landing page del proyecto TasaVzla: una app móvil para consultar la tasa oficial del BCV, convertir montos en bolívares, dólares y euros, y compartir resultados rápidamente.
+Sitio web promocional de TasaVzla, una app para consultar la tasa del dólar, el euro y el USDT en bolívares, convertir montos y compartir resultados.
 
-## Descripción
+## El proyecto
 
-Este repositorio contiene el sitio web promocional y de presentación de TasaVzla, construido con Astro y Tailwind CSS. Su objetivo es presentar la app a usuarios de Samsung Galaxy Store y explicar su propuesta de valor antes de instalarla.
+TasaVzla es una aplicación web (PWA) que también se puede instalar como app en celulares y computadoras, sin importar el sistema operativo. Funciona directo en el navegador y no requiere registro.
 
-La página incluye:
+- **Tasa oficial del BCV:** dólar y euro actualizados del Banco Central de Venezuela.
+- **Tasa de USDT:** se calcula a través del servicio P2P de Binance, no del BCV.
+- **Calculadora:** conversión entre bolívares, dólares, euros y USDT.
+- **Copiar y compartir:** lleva la tasa al portapapeles o a redes sociales.
+- **Sin publicidad y sin venta de datos:** las preferencias se guardan en el dispositivo.
 
-- Hero con la propuesta principal: tasa oficial del BCV siempre a un toque
-- Vista de pantallas de la app
-- Sección de funcionalidades
-- Explicación del flujo de uso
-- Enlace a la política de privacidad
+### Sobre la tasa de USDT
 
-## Stack
+La tasa de USDT se calcula a través del servicio P2P de Binance y no del banco central. No somos responsables por su uso ni por su exactitud; no constituye un indicador oficial del precio del dólar. El Banco Central de Venezuela (BCV) es la única entidad autorizada para establecer el precio oficial.
 
-- Astro
-- React
-- Tailwind CSS
-- Phosphor Icons
+## La página
 
-## Requisitos
+Este repositorio contiene el sitio de presentación de TasaVzla. La página muestra la app en móvil y en computadora, explica sus funciones y cómo instalarla, y enlaza a la política de privacidad.
 
-- Node.js >= 22.23.4
-- pnpm
+- Presentación en el hero con la propuesta principal.
+- Capturas de la app en celular y en computadora.
+- Funcionalidades y aviso sobre la tasa de USDT.
+- Guía para usar la app en el navegador o instalarla.
+- Enlace a la política de privacidad y uso de datos.
 
-## Instalación
+## Disponibilidad
 
-```bash
-pnpm install
-```
+- **App web:** disponible en https://tasavzla-web.vercel.app/
+- **Google Play:** próximamente.
 
-## Scripts
+## Contacto
 
-```bash
-pnpm dev
-pnpm build
-pnpm preview
-pnpm astro -- --help
-```
+Correo: appykz.dev@gmail.com
 
-### Comandos disponibles
-
-| Comando | Acción |
-| :--- | :--- |
-| `pnpm install` | Instala las dependencias del proyecto |
-| `pnpm dev` | Inicia el servidor de desarrollo en `localhost:4321` |
-| `pnpm build` | Genera la versión de producción en `./dist/` |
-| `pnpm preview` | Previsualiza el sitio construido localmente |
-| `pnpm astro ...` | Ejecuta comandos del CLI de Astro |
-
-## Estructura del proyecto
-
-```text
-/
-├── public/
-│   ├── favicon.ico
-│   └── favicon.svg
-├── src/
-│   ├── assets/
-│   │   ├── Screenshot_TasaVzla-1.webp
-│   │   └── Screenshot_TasaVzla-2.webp
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   └── privacidad.astro
-│   └── styles/
-│       └── global.css
-├── package.json
-├── pnpm-lock.yaml
-├── astro.config.mjs
-├── README.md
-└── tsconfig.json
-```
-
-## Sitio y distribución
-
-- Página principal: `/`
-- Política de privacidad: `/privacidad`
-- Descarga de la app: Galaxy Store (enlace indicado en la landing)
+TasaVzla — Soporte
