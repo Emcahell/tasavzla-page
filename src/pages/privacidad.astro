@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
 
-const actualizado = '6 de noviembre de 2026';
-const version = '1.0.0';
+const actualizado = '13 de diciembre de 2026';
+const version = '1.1.0';
 ---
 
 <Layout
@@ -41,9 +41,14 @@ const version = '1.0.0';
             <section>
               <h2 class="text-white-primary font-semibold text-lg mb-3">1. Introducción</h2>
               <p>
-                TasaVzla es una aplicación móvil que permite consultar la tasa oficial de cambio del
-                Banco Central de Venezuela (BCV) entre el bolívar (VES) y el dólar (USD) o el euro
-                (EUR), y realizar conversiones monetarias rápidas.
+                TasaVzla es una aplicación web (PWA) y móvil que permite consultar la tasa oficial de
+                cambio del Banco Central de Venezuela (BCV) entre el bolívar (VES) y el dólar (USD) o
+                el euro (EUR), consultar una tasa de referencia del USDT, y realizar conversiones
+                monetarias rápidas.
+              </p>
+              <p class="mt-3">
+                La aplicación funciona en el navegador y también puede instalarse como app en
+                celulares y computadoras, sin importar el sistema operativo.
               </p>
               <p class="mt-3">
                 Esta política explica qué información recopilamos, cómo la usamos, compartimos y
@@ -88,7 +93,7 @@ const version = '1.0.0';
                 </li>
                 <li>
                   <strong class="text-white-primary font-medium">Preferencias dentro de la app:</strong>
-                  moneda seleccionada (USD o EUR), última tasa consultada y configuración local,
+                  moneda seleccionada (USD, EUR o USDT), última tasa consultada y configuración local,
                   almacenada exclusivamente en tu dispositivo.
                 </li>
               </ul>
@@ -114,12 +119,29 @@ const version = '1.0.0';
               </ul>
             </section>
 
+            <section class="border border-white/10 rounded-2xl p-5 md:p-6 bg-white/[0.03]">
+              <h2 class="text-white-primary font-semibold text-lg mb-3">
+                4. Aviso sobre la tasa de USDT
+              </h2>
+              <p>
+                La tasa de USDT que muestra TasaVzla se calcula a través del servicio P2P de Binance y
+                no del Banco Central de Venezuela. No somos responsables por su uso ni por su
+                exactitud; no constituye un indicador oficial del precio del dólar. El Banco Central
+                de Venezuela (BCV) es la única entidad autorizada para establecer el precio oficial.
+              </p>
+              <p class="mt-3">
+                Usa esta tasa solo como referencia. Verifica siempre el precio oficial en las fuentes
+                del BCV antes de tomar decisiones financieras.
+              </p>
+            </section>
+
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">4. Cómo usamos la información</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">5. Cómo usamos la información</h2>
               <p>Usamos los datos únicamente para:</p>
               <ul class="mt-3 space-y-2 pl-5 list-disc marker:text-green-primary/50">
                 <li>Mostrarte la tasa oficial del BCV actualizada.</li>
-                <li>Ejecutar la calculadora de conversión entre VES, USD y EUR.</li>
+                <li>Mostrarte una tasa de referencia del USDT calculada con el servicio P2P de Binance.</li>
+                <li>Ejecutar la calculadora de conversión entre VES, USD, EUR y USDT.</li>
                 <li>
                   Guardar en caché local (en tu dispositivo) las tasas consultadas para que la app
                   funcione más rápido y pueda usarse parcialmente sin conexión.
@@ -132,7 +154,7 @@ const version = '1.0.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">5. Almacenamiento y seguridad</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">6. Almacenamiento y seguridad</h2>
               <ul class="space-y-3 pl-5 list-disc marker:text-green-primary/50">
                 <li>
                   <strong class="text-white-primary font-medium">Almacenamiento local:</strong>
@@ -156,7 +178,7 @@ const version = '1.0.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">6. Compartición de información</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">7. Compartición de información</h2>
               <p>
                 TasaVzla <strong class="text-white-primary font-medium">no comparte, vende ni alquila</strong>
                 tu información personal a terceros, porque no recopilamos datos personales
@@ -170,6 +192,11 @@ const version = '1.0.0';
                   privacidad.
                 </li>
                 <li>
+                  <strong class="text-white-primary font-medium">Binance (servicio P2P):</strong>
+                  para obtener la tasa de referencia del USDT. Binance tiene su propia política de
+                  privacidad.
+                </li>
+                <li>
                   <strong class="text-white-primary font-medium">Aplicaciones de terceros:</strong>
                   solo si tú decides compartir contenido desde la app (por ejemplo, por WhatsApp o
                   correo). En ese caso, rigen las políticas de esas aplicaciones.
@@ -178,7 +205,7 @@ const version = '1.0.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">7. Derechos del usuario</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">8. Derechos del usuario</h2>
               <p>
                 Dado que no recopilamos datos personales identificables, no tenemos forma de vincular
                 información contigo de forma individual. No obstante, tú puedes:
@@ -202,11 +229,12 @@ const version = '1.0.0';
 
             <section>
               <h2 class="text-white-primary font-semibold text-lg mb-3">
-                8. Enlaces y servicios de terceros
+                9. Enlaces y servicios de terceros
               </h2>
               <p>La aplicación puede interactuar con:</p>
               <ul class="mt-3 space-y-2 pl-5 list-disc marker:text-green-primary/50">
                 <li>API del Banco Central de Venezuela (BCV).</li>
+                <li>Servicio P2P de Binance, para la tasa de referencia del USDT.</li>
                 <li>
                   Servicios de sistema de Expo y React Native (notificaciones, dispositivo,
                   portapapeles, compartir).
@@ -219,7 +247,7 @@ const version = '1.0.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">9. Menores de edad</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">10. Menores de edad</h2>
               <p>
                 TasaVzla no está dirigida a menores de 13 años y no recopila intencionalmente
                 información de menores. Si eres padre o tutor y crees que tu hijo nos ha proporcionado
@@ -228,7 +256,7 @@ const version = '1.0.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">10. Cambios a esta política</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">11. Cambios a esta política</h2>
               <p>
                 Podemos actualizar esta política de privacidad de vez en cuando. La versión más
                 reciente estará siempre disponible dentro de la aplicación o en nuestra landing. Te
@@ -237,7 +265,7 @@ const version = '1.0.0';
             </section>
 
             <section class="border-t border-white/10 pt-10">
-              <h2 class="text-white-primary font-semibold text-lg mb-3">11. Contacto</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">12. Contacto</h2>
               <p>
                 Si tienes preguntas, inquietudes o solicitudes sobre esta política de privacidad,
                 puedes escribirnos a:
@@ -249,8 +277,8 @@ const version = '1.0.0';
             </section>
 
             <p class="border-t border-white/10 pt-8 text-white-primary/40 text-sm">
-              Última actualización: {actualizado} · Versión {version} · Plataforma: Android (Expo /
-              React Native)
+              Última actualización: {actualizado} · Versión {version} · Plataformas: web (PWA), Android
+              y escritorio
             </p>
           </div>
         </article>

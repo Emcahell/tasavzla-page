@@ -3,58 +3,72 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import screenshotCalculadora from "../assets/Screenshot_TasaVzla-mobile-2.webp";
 import screenshotTasa from "../assets/Screenshot_TasaVzla-mobile-1.webp";
+import screenshotDesktop1 from "../assets/Screenshot_TasaVzla-desktop-1.png";
+import screenshotDesktop2 from "../assets/Screenshot_TasaVzla-desktop-2.png";
 import {
-    AppleLogo,
     ArrowRight,
+    ArrowSquareOut,
     ArrowsLeftRight,
     Calculator,
+    Coins,
     CurrencyCircleDollar,
     DeviceMobile,
+    DownloadSimple,
     EnvelopeSimple,
     Feather,
+    Globe,
     GooglePlayLogo,
+    Info,
+    Monitor,
     ShareNetwork,
-    Storefront,
 } from "@phosphor-icons/react/dist/ssr";
 
-// TODO: reemplazar por la URL real del listado en Samsung Galaxy Store
-const galaxyStoreUrl = "https://galaxy.store/tasavzla";
+// App web (PWA). El botón de Galaxy Store también apunta aquí.
+const webAppUrl = "https://tasavzla-web.vercel.app/";
 ---
 
-<Layout>
+<Layout
+    title="TasaVzla — La tasa del BCV y el USDT, en cualquier dispositivo"
+    description="Consulta el dólar, el euro y el USDT a bolívares al instante. Usa TasaVzla en la web o instálala como app en tu celular o computadora. Próximamente en Google Play."
+>
     <div class="relative min-h-screen">
         <!-- ===== HERO SECTION ===== -->
         <section class="relative pt-28 pb-20 px-6 text-center overflow-hidden">
             <div class="max-w-4xl mx-auto">
                 <p class="animate-fade-in-down stagger-1 text-green-primary font-medium text-sm tracking-wide uppercase mb-6">
-                    Aplicación móvil para Android
+                    Web y app instalable · móvil y computadora
                 </p>
 
                 <h1 class="animate-fade-in-up stagger-2 font-display text-5xl md:text-7xl lg:text-8xl text-white-primary leading-[1.05] mb-6">
-                    La tasa oficial del BCV,
+                    La tasa del BCV y el USDT
                     <br />
-                    <span class="text-green-primary">en tu bolsillo.</span>
+                    <span class="text-green-primary">
+                        en cualquier pantalla.
+                    </span>
                 </h1>
 
                 <p class="animate-fade-in-up stagger-3 text-white-primary/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-                    Consulta el dólar y el euro a bolívares al instante,
-                    convierte montos y comparte el resultado con un solo toque.
+                    Consulta el dólar, el euro y el USDT a bolívares al
+                    instante, convierte montos y comparte el resultado con un
+                    solo toque. Úsala en el navegador o instálala como app en tu
+                    celular o computadora, sin importar el sistema operativo.
                 </p>
 
                 <div class="animate-fade-in-up stagger-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a
-                        href={galaxyStoreUrl}
+                        href={webAppUrl}
                         class="btn-primary"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <Storefront size={20} weight="fill" />
-                        Instalar desde Galaxy Store
+                        <ArrowSquareOut size={20} weight="bold" />
+                        Usar la app ahora
                     </a>
                 </div>
 
                 <p class="animate-fade-in-up stagger-4 mt-4 text-white-primary/50 text-sm">
-                    Por ahora solo está disponible para usuarios de Samsung.
+                    Funciona en la web. Instálala en Android, iPhone, iPad,
+                    Windows, macOS o Linux desde el navegador.
                 </p>
 
                 <div class="animate-fade-in-up stagger-5 mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-white-primary/40">
@@ -63,8 +77,8 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                         Google Play — próximamente
                     </span>
                     <span class="inline-flex items-center gap-2">
-                        <AppleLogo size={15} />
-                        iOS — en desarrollo
+                        <Globe size={15} />
+                        App web (PWA) — disponible hoy
                     </span>
                 </div>
             </div>
@@ -73,13 +87,17 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
         <!-- ===== SCREENSHOTS ===== -->
         <section class="px-6 pb-16">
             <div class="max-w-5xl mx-auto">
-                <div class="grid md:grid-cols-2 gap-6 md:gap-10">
+                <!-- Móvil -->
+                <p class="animate-fade-in-up text-center text-white-primary/40 text-xs tracking-[0.2em] uppercase mb-6">
+                    En tu celular
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 md:gap-10 mb-14">
                     <!-- Phone mockup 1 -->
                     <div class="animate-fade-in-scale stagger-2 relative">
                         <div class="glass rounded-[2.5rem] p-3 aspect-[1080/2340] max-w-[280px] mx-auto">
                             <Image
                                 src={screenshotTasa}
-                                alt="Pantalla principal de TasaVzla con la tasa oficial del BCV"
+                                alt="Pantalla principal de TasaVzla en el celular con la tasa del BCV y del USDT"
                                 widths={[280, 560]}
                                 sizes="280px"
                                 format="webp"
@@ -93,11 +111,43 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                         <div class="glass rounded-[2.5rem] p-3 aspect-[1080/2340] max-w-[280px] mx-auto">
                             <Image
                                 src={screenshotCalculadora}
-                                alt="Calculadora de conversión de TasaVzla entre bolívares, dólares y euros"
+                                alt="Calculadora de conversión de TasaVzla entre bolívares, dólares, euros y USDT"
                                 widths={[280, 560]}
                                 sizes="280px"
                                 format="webp"
                                 class="w-full h-full object-cover rounded-[2rem]"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Escritorio -->
+                <p class="animate-fade-in-up text-center text-white-primary/40 text-xs tracking-[0.2em] uppercase mb-6">
+                    En tu computadora
+                </p>
+                <div class="grid gap-6 md:gap-8">
+                    <div class="animate-fade-in-scale stagger-2 relative">
+                        <div class="glass rounded-2xl p-2 md:p-3">
+                            <Image
+                                src={screenshotDesktop1}
+                                alt="TasaVzla en el navegador de una computadora, con la tasa del BCV y del USDT"
+                                widths={[640, 1024, 1600]}
+                                sizes="(min-width: 1024px) 960px, 100vw"
+                                format="webp"
+                                class="w-full aspect-[16/9] object-cover rounded-xl"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="animate-fade-in-scale stagger-3 relative">
+                        <div class="glass rounded-2xl p-2 md:p-3">
+                            <Image
+                                src={screenshotDesktop2}
+                                alt="Calculadora de TasaVzla en computadora, convertiendo entre bolívares, dólares, euros y USDT"
+                                widths={[640, 1024, 1600]}
+                                sizes="(min-width: 1024px) 960px, 100vw"
+                                format="webp"
+                                class="w-full aspect-[16/9] object-cover rounded-xl"
                             />
                         </div>
                     </div>
@@ -117,11 +167,11 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                     </h2>
                     <p class="text-white-primary/60 max-w-xl mx-auto">
                         Diseñada para quienes necesitan la tasa oficial del BCV
-                        de forma rápida y sencilla.
+                        y la referencia del USDT de forma rápida y sencilla.
                     </p>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid sm:grid-cols-2 gap-5">
                     <!-- Feature 1 -->
                     <div class="glass rounded-2xl p-6 group hover:bg-white/[0.08] transition-colors duration-300">
                         <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
@@ -143,22 +193,42 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                     <!-- Feature 2 -->
                     <div class="glass rounded-2xl p-6 group hover:bg-white/[0.08] transition-colors duration-300">
                         <div class="w-12 h-12 rounded-xl bg-blue-primary/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                            <Calculator
+                            <Coins
                                 size={26}
                                 weight="bold"
                                 className="text-blue-primary"
                             />
                         </div>
                         <h3 class="text-white-primary font-semibold text-lg mb-2">
-                            Calculadora integrada
+                            Tasa de USDT
                         </h3>
                         <p class="text-white-primary/60 text-sm leading-relaxed">
-                            Convierte de VES a USD/EUR y viceversa en segundos.
+                            Calculada a través del servicio P2P de Binance. No
+                            proviene del Banco Central de Venezuela y no es una
+                            tasa oficial.
                         </p>
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="glass rounded-2xl p-6 group hover:bg-white/[0.08] transition-colors duration-300 sm:col-span-2 lg:col-span-1">
+                    <div class="glass rounded-2xl p-6 group hover:bg-white/[0.08] transition-colors duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                            <Calculator
+                                size={26}
+                                weight="bold"
+                                className="text-green-primary"
+                            />
+                        </div>
+                        <h3 class="text-white-primary font-semibold text-lg mb-2">
+                            Calculadora integrada
+                        </h3>
+                        <p class="text-white-primary/60 text-sm leading-relaxed">
+                            Convierte de VES a USD, EUR o USDT y viceversa en
+                            segundos.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="glass rounded-2xl p-6 group hover:bg-white/[0.08] transition-colors duration-300">
                         <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
                             <ShareNetwork
                                 size={26}
@@ -173,6 +243,117 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                             Lleva la tasa a donde quieras: portapapeles o redes
                             sociales.
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PWA / MULTIPLATAFORMA ===== -->
+        <section class="px-6 pb-24">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass rounded-3xl px-6 py-12 md:px-12 md:py-14">
+                    <div class="text-center mb-12">
+                        <p class="text-blue-primary font-medium text-sm tracking-wide uppercase mb-4">
+                            Una app, cualquier dispositivo
+                        </p>
+                        <h2 class="font-display text-3xl md:text-4xl text-white-primary mb-4">
+                            Úsala en la web o instálala
+                        </h2>
+                        <p class="text-white-primary/60 max-w-2xl mx-auto leading-relaxed">
+                            TasaVzla es una app web (PWA): funciona directo en
+                            el navegador y también se puede instalar como una
+                            aplicación normal, tanto en el celular como en la
+                            computadora.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mx-auto mb-4">
+                                <Globe
+                                    size={26}
+                                    weight="bold"
+                                    className="text-green-primary"
+                                />
+                            </div>
+                            <h3 class="text-white-primary font-semibold mb-2">
+                                En el navegador
+                            </h3>
+                            <p class="text-white-primary/60 text-sm leading-relaxed">
+                                Abre el enlace y listo. No necesitas descargar
+                                ni instalar nada.
+                            </p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mx-auto mb-4">
+                                <DeviceMobile
+                                    size={26}
+                                    weight="bold"
+                                    className="text-green-primary"
+                                />
+                            </div>
+                            <h3 class="text-white-primary font-semibold mb-2">
+                                En el celular
+                            </h3>
+                            <p class="text-white-primary/60 text-sm leading-relaxed">
+                                Desde el menú del navegador elige «Agregar a la
+                                pantalla de inicio». En iPhone e iPad se hace
+                                desde Safari.
+                            </p>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mx-auto mb-4">
+                                <Monitor
+                                    size={26}
+                                    weight="bold"
+                                    className="text-green-primary"
+                                />
+                            </div>
+                            <h3 class="text-white-primary font-semibold mb-2">
+                                En la computadora
+                            </h3>
+                            <p class="text-white-primary/60 text-sm leading-relaxed">
+                                Usa el botón «Instalar» del navegador. Sirve en
+                                Windows, macOS y Linux, en Chrome, Edge o
+                                Safari.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-white-primary/40 text-sm mt-10">
+                        Se abre como una app propia, con su icono y sin la barra
+                        del navegador. No necesitas crear una cuenta.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== AVISO USDT ===== -->
+        <section class="px-6 pb-24">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-6 md:p-8 border-white/10">
+                    <div class="flex gap-4">
+                        <Info
+                            size={24}
+                            weight="bold"
+                            className="mt-0.5 flex-shrink-0 text-blue-primary"
+                        />
+                        <div>
+                            <h2 class="text-white-primary font-semibold text-lg mb-3">
+                                Sobre la tasa de USDT
+                            </h2>
+                            <p class="text-white-primary/60 text-sm leading-relaxed">
+                                La tasa de USDT se calcula a través del servicio
+                                P2P de Binance y no del Banco Central de
+                                Venezuela. No somos responsables por su uso ni
+                                por su exactitud; no constituye un indicador
+                                oficial del precio del dólar. El Banco Central
+                                de Venezuela (BCV) es la única entidad
+                                autorizada para establecer el precio oficial.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -280,7 +461,7 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                             Elige tu moneda
                         </h3>
                         <p class="text-white-primary/60 text-sm leading-relaxed">
-                            Cambia entre USD o EUR con un solo toque.
+                            Cambia entre USD, EUR o USDT con un solo toque.
                         </p>
                     </div>
 
@@ -293,7 +474,7 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                             Consulta la tasa
                         </h3>
                         <p class="text-white-primary/60 text-sm leading-relaxed">
-                            Mira la tasa actual y la anterior del día del BCV.
+                            Mira la tasa actual y la anterior del día.
                         </p>
                     </div>
 
@@ -319,22 +500,22 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-green-primary/[0.03] to-transparent"></div>
             <div class="max-w-2xl mx-auto text-center relative">
                 <h2 class="font-display text-4xl md:text-5xl text-white-primary mb-6 animate-fade-in-up stagger-1">
-                    ¿Listo para conocer la tasa oficial?
+                    ¿Listo para conocer la tasa?
                 </h2>
                 <p class="text-white-primary/60 text-lg mb-10 max-w-md mx-auto animate-fade-in-up stagger-2">
-                    Instala TasaVzla desde la Galaxy Store y ten el dólar y el
-                    euro siempre a mano. Por ahora solo está disponible para
-                    usuarios de Samsung.
+                    Abre TasaVzla en tu navegador o instálala como app en tu
+                    celular o computadora. Próximamente también estará
+                    disponible en Google Play.
                 </p>
-                <div class="animate-fade-in-up stagger-3">
+                <div class="animate-fade-in-up stagger-3 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a
-                        href={galaxyStoreUrl}
+                        href={webAppUrl}
                         class="btn-primary"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <Storefront size={20} weight="fill" />
-                        Instalar desde Galaxy Store
+                        <DownloadSimple size={20} weight="bold" />
+                        Usar la app ahora
                     </a>
                 </div>
             </div>
@@ -351,8 +532,8 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
                 </h2>
                 <p class="text-white-primary/60 max-w-xl mx-auto leading-relaxed mb-8">
                     TasaVzla no pide tu nombre ni tu correo. Las preferencias se
-                    guardan en tu teléfono y las conversiones ocurren en el
-                    dispositivo.
+                    guardan en tu dispositivo y las conversiones ocurren ahí
+                    mismo.
                 </p>
                 <a
                     href="/privacidad"
@@ -368,7 +549,7 @@ const galaxyStoreUrl = "https://galaxy.store/tasavzla";
         <footer class="px-6 py-8 border-t border-white/5">
             <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-white-primary/40 text-sm">
-                    © 2026 TasaVzla — La tasa oficial del BCV, siempre a un
+                    © 2026 TasaVzla — La tasa del BCV y el USDT, siempre a un
                     toque.
                 </p>
                 <div class="flex items-center gap-6">
