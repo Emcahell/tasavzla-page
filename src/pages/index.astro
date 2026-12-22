@@ -18,6 +18,7 @@ import {
     Feather,
     Globe,
     GooglePlayLogo,
+    Heart,
     Info,
     Monitor,
     ShareNetwork,
@@ -359,6 +360,59 @@ const webAppUrl = "https://tasavzla-web.vercel.app/";
             </div>
         </section>
 
+        <!-- ===== APOYO / DONACIONES ===== -->
+        <section class="px-6 pb-24">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass rounded-3xl p-6 md:p-10 border border-green-primary/15">
+                    <div class="md:flex md:items-start md:gap-10">
+                        <div class="md:w-2/5 mb-8 md:mb-0">
+                            <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center mb-5">
+                                <Heart
+                                    size={26}
+                                    weight="bold"
+                                    className="text-green-primary"
+                                />
+                            </div>
+                            <p class="text-green-primary font-medium text-sm tracking-wide uppercase mb-3">
+                                Apoya el proyecto
+                            </p>
+                            <h2 class="font-display text-3xl md:text-4xl text-white-primary mb-4">
+                                Gratis, sin anuncios
+                            </h2>
+                            <p class="text-white-primary/60 leading-relaxed">
+                                TasaVzla es simple, rápida y hecha de un
+                                venezolano para los venezolanos. Tu apoyo ayuda
+                                a mantenerla así.
+                            </p>
+                        </div>
+
+                        <div class="md:w-3/5">
+                            <p class="text-white-primary/70 leading-relaxed mb-4">
+                                La aplicación es gratuita, no muestra anuncios y
+                                todas sus funciones son de uso libre. Pero los
+                                servidores y el mantenimiento no se pagan solos.
+                            </p>
+                            <p class="text-white-primary/70 leading-relaxed mb-6">
+                                Si TasaVzla te ayuda y te encanta, puedes apoyar
+                                con una donación voluntaria. No exijo un monto
+                                fijo: solo lo que consideres dar. Las pequeñas
+                                donaciones también cuentan.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 sm:items-center">
+                                <a href="/donar" class="btn-primary w-fit">
+                                    <Heart size={20} weight="bold" />
+                                    Quiero apoyar
+                                </a>
+                                <p class="text-white-primary/40 text-sm">
+                                    Donaciones por Trust Wallet (BNB Smart Chain / BEP20, preferiblemente USDT).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ===== FOCUS SECTION — solo lo esencial ===== -->
         <section class="px-6 pb-24">
             <div class="max-w-4xl mx-auto">
@@ -516,6 +570,13 @@ const webAppUrl = "https://tasavzla-web.vercel.app/";
                     >
                         <DownloadSimple size={20} weight="bold" />
                         Usar la app ahora
+                    </a>
+                    <a
+                        href="/donar"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-white-primary/80 hover:text-white-primary hover:bg-white/[0.05] transition-colors"
+                    >
+                        <Heart size={18} weight="bold" />
+                        Apoyar el proyecto
                     </a>
                 </div>
             </div>

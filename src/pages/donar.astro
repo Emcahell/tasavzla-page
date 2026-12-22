@@ -1,0 +1,280 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+    ArrowLeft,
+    ArrowSquareOut,
+    Copy,
+    Heart,
+    Info,
+    ShieldWarning,
+    Wallet,
+} from "@phosphor-icons/react/dist/ssr";
+
+const walletAddress = "0x70264261Bc626B35ad344C74947651f61aa57F71";
+const trustWalletUrl = "https://trustwallet.com/";
+const network = "BNB Smart Chain (BEP20)";
+const asset = "USDT (preferido)";
+---
+
+<Layout
+    title="Apoyar TasaVzla — Donaciones"
+    description="Apoya a TasaVzla con una donación voluntaria. La app es gratuita y sin anuncios; tu aporte ayuda a cubrir servidores y mantenimiento."
+>
+    <div class="relative min-h-screen">
+        <header class="px-6 pt-10 pb-4">
+            <div class="max-w-3xl mx-auto">
+                <a
+                    href="/"
+                    class="animate-fade-in-down inline-flex items-center gap-2 text-sm text-white-primary/50 hover:text-white-primary/80 transition-colors"
+                >
+                    <ArrowLeft size={16} weight="bold" />
+                    Volver al inicio
+                </a>
+            </div>
+        </header>
+
+        <main class="px-6 pb-20 pt-8">
+            <div class="max-w-3xl mx-auto">
+                <div class="animate-fade-in-up mb-10">
+                    <p class="text-xs tracking-[0.2em] uppercase text-green-primary/80 mb-4">
+                        Apoya el proyecto
+                    </p>
+                    <h1 class="font-display text-4xl md:text-5xl text-white-primary mb-4">
+                        Mantén TasaVzla{" "}
+                        <span class="text-green-primary">
+                            gratuita y sin anuncios
+                        </span>
+                    </h1>
+                    <p class="text-white-primary/70 text-lg leading-relaxed max-w-2xl">
+                        TasaVzla es una app simple y rápida, hecha de un
+                        venezolano para los venezolanos. Es gratuita, no muestra
+                        anuncios y todas sus funciones son de uso libre; pero
+                        los servidores y el mantenimiento no se pagan solos.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <section class="glass rounded-3xl p-6 md:p-8 animate-fade-in-up stagger-2">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-primary/20 flex items-center justify-center shrink-0">
+                                <Heart
+                                    size={24}
+                                    weight="bold"
+                                    className="text-green-primary"
+                                />
+                            </div>
+                            <div>
+                                <h2 class="text-white-primary font-semibold text-xl mb-2">
+                                    ¿Por qué donar?
+                                </h2>
+                                <p class="text-white-primary/65 leading-relaxed">
+                                    Si TasaVzla te ayuda en tu día a día y te
+                                    encanta, puedes apoyar su desarrollo con una
+                                    donación voluntaria. No exijo un monto fijo:
+                                    solo lo que consideres dar. Las pequeñas
+                                    donaciones también cuentan y hacen la
+                                    diferencia.
+                                </p>
+                                <p class="text-white-primary/65 leading-relaxed mt-3">
+                                    Tu apoyo ayuda a que la aplicación se siga
+                                    manteniendo disponible, gratuita y sin
+                                    anuncios para todos.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="glass rounded-3xl p-6 md:p-8 animate-fade-in-up stagger-3">
+                        <div class="flex gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-blue-primary/20 flex items-center justify-center shrink-0">
+                                <Wallet
+                                    size={24}
+                                    weight="bold"
+                                    className="text-blue-primary"
+                                />
+                            </div>
+                            <div>
+                                <h2 class="text-white-primary font-semibold text-xl mb-2">
+                                    Cómo donar
+                                </h2>
+                                <p class="text-white-primary/65 leading-relaxed">
+                                    Recibo donaciones únicamente a través de{" "}
+                                    <strong class="text-white-primary font-medium">
+                                        Trust Wallet
+                                    </strong>
+                                    , en la red{" "}
+                                    <strong class="text-white-primary font-medium">
+                                        {network}
+                                    </strong>
+                                    . Preferiblemente en{" "}
+                                    <strong class="text-white-primary font-medium">
+                                        USDT
+                                    </strong>
+                                    .
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                                <p class="text-white-primary/40 text-xs uppercase tracking-wide mb-1">
+                                    Red
+                                </p>
+                                <p class="text-white-primary font-medium">
+                                    {network}
+                                </p>
+                            </div>
+                            <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                                <p class="text-white-primary/40 text-xs uppercase tracking-wide mb-1">
+                                    Moneda preferida
+                                </p>
+                                <p class="text-white-primary font-medium">
+                                    {asset}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/20 border border-white/10 rounded-2xl p-5">
+                            <p class="text-white-primary/40 text-xs uppercase tracking-wide mb-3">
+                                Dirección de la billetera (BEP20)
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+                                <code
+                                    id="wallet-address"
+                                    class="block flex-1 text-sm text-green-primary/90 break-all bg-white/[0.04] rounded-xl px-4 py-3 border border-white/5"
+                                >
+                                    {walletAddress}
+                                </code>
+                                <button
+                                    id="copy-address"
+                                    type="button"
+                                    class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white-primary/80 text-sm font-medium transition-colors shrink-0"
+                                    data-address={walletAddress}
+                                >
+                                    <Copy size={16} weight="bold" />
+                                    <span id="copy-label">Copiar</span>
+                                </button>
+                            </div>
+                            <p class="w-full flex justify-center mt-4">
+                                <img
+                                    src="/public/Address_Trust_Wallet.jpg"
+                                    alt="qr address"
+                                    class="w-42 h-42 rounded-lg mt-2"
+                                />
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="glass rounded-3xl p-6 md:p-8 border border-amber-400/15 animate-fade-in-up stagger-4">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-400/15 flex items-center justify-center shrink-0">
+                                <ShieldWarning
+                                    size={24}
+                                    weight="bold"
+                                    className="text-amber-300"
+                                />
+                            </div>
+                            <div>
+                                <h2 class="text-white-primary font-semibold text-xl mb-2">
+                                    Antes de enviar, verifica
+                                </h2>
+                                <ul class="space-y-3 text-white-primary/65 leading-relaxed">
+                                    <li class="flex gap-2">
+                                        <span class="text-amber-300 mt-1">
+                                            •
+                                        </span>
+                                        <span>
+                                            Envía fondos{" "}
+                                            <strong class="text-white-primary font-medium">
+                                                solo por la red BNB Smart Chain
+                                                (BEP20)
+                                            </strong>
+                                            . Si usas otra red, el dinero podría
+                                            no llegar.
+                                        </span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <span class="text-amber-300 mt-1">
+                                            •
+                                        </span>
+                                        <span>
+                                            Confirma que la dirección sea
+                                            correcta antes de enviar. Las
+                                            transacciones en cripto no se pueden
+                                            revertir.
+                                        </span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <span class="text-amber-300 mt-1">
+                                            •
+                                        </span>
+                                        <span>
+                                            Haz la transacción{" "}
+                                            <strong class="text-white-primary font-medium">
+                                                solo si estás completamente
+                                                seguro
+                                            </strong>{" "}
+                                            de lo que estás haciendo.
+                                        </span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <span class="text-amber-300 mt-1">
+                                            •
+                                        </span>
+                                        <span>
+                                            Si no conoces Trust Wallet,
+                                            infórmate primero en su sitio
+                                            oficial antes de realizar cualquier
+                                            envío.
+                                        </span>
+                                    </li>
+                                </ul>
+                                <a
+                                    href={trustWalletUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 mt-5 text-green-primary hover:text-green-primary/80 font-medium transition-colors"
+                                >
+                                    Conocer Trust Wallet en su sitio oficial
+                                    <ArrowSquareOut size={16} weight="bold" />
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="glass-dark rounded-2xl p-5 flex gap-3 text-sm text-white-primary/55">
+                        <Info
+                            size={18}
+                            weight="bold"
+                            className="mt-0.5 shrink-0 text-white-primary/50"
+                        />
+                        <p>
+                            Las donaciones son voluntarias y no son
+                            reembolsables. No representan la compra de un
+                            producto ni garantizan funciones específicas.
+                            Gracias por apoyar un proyecto independiente.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const btn = document.getElementById("copy-address");
+        const label = document.getElementById("copy-label");
+        btn?.addEventListener("click", async () => {
+            const address = btn.getAttribute("data-address") || "";
+            if (!address || address === "PEGA_AQUI_TU_DIRECCION_BEP20") return;
+            try {
+                await navigator.clipboard.writeText(address);
+                if (label) {
+                    label.textContent = "Copiada";
+                    setTimeout(() => {
+                        label.textContent = "Copiar";
+                    }, 1600);
+                }
+            } catch {}
+        });
+    </script>
+</Layout>

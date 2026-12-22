@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
 
-const actualizado = '13 de diciembre de 2026';
-const version = '1.1.0';
+const actualizado = '22 de diciembre de 2026';
+const version = '1.2.0';
 ---
 
 <Layout
@@ -150,6 +150,8 @@ const version = '1.1.0';
               </ul>
               <p class="mt-4">
                 No usamos tus datos para publicidad personalizada, ni los vendemos a terceros.
+                TasaVzla es gratuita, no muestra anuncios y no ofrece suscripciones ni pagos dentro
+                de la aplicación.
               </p>
             </section>
 
@@ -201,6 +203,15 @@ const version = '1.1.0';
                   solo si tú decides compartir contenido desde la app (por ejemplo, por WhatsApp o
                   correo). En ese caso, rigen las políticas de esas aplicaciones.
                 </li>
+                <li>
+                  <strong class="text-white-primary font-medium">Trust Wallet / red blockchain (donaciones):</strong>
+                  si decides apoyarnos con una donación voluntaria, la transacción se realiza desde tu
+                  propia billetera (por ejemplo, Trust Wallet) en la red BNB Smart Chain (BEP20),
+                  preferiblemente en USDT. TasaVzla no procesa pagos, no recibe tus claves privadas ni
+                  recopila datos de tu billetera; solo proporcionamos una dirección pública para
+                  recibir el aporte. Las transacciones en blockchain son públicas y están sujetas a
+                  las políticas y al funcionamiento de la red y de la billetera que uses.
+                </li>
               </ul>
             </section>
 
@@ -239,15 +250,36 @@ const version = '1.1.0';
                   Servicios de sistema de Expo y React Native (notificaciones, dispositivo,
                   portapapeles, compartir).
                 </li>
+                <li>
+                  Trust Wallet y la red BNB Smart Chain (BEP20), únicamente si decides realizar una
+                  donación voluntaria desde tu propia billetera.
+                </li>
               </ul>
               <p class="mt-4">
-                Cada uno de estos servicios tiene sus propias políticas de privacidad. Te recomendamos
-                revisarlas si usas esas funciones.
+                Cada uno de estos servicios tiene sus propias políticas de privacidad y condiciones.
+                Te recomendamos revisarlas y verificar cada paso antes de realizar una transacción,
+                ya que un error de red o de dirección puede impedir que la donación llegue.
               </p>
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">10. Menores de edad</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">10. Donaciones voluntarias</h2>
+              <p>
+                TasaVzla es gratuita y no muestra publicidad. Para apoyar el mantenimiento y los
+                servidores, aceptamos donaciones voluntarias. No se exige un monto fijo: cada persona
+                decide si donar y cuánto aportar.
+              </p>
+              <ul class="mt-3 space-y-2 pl-5 list-disc marker:text-green-primary/50">
+                <li>Las donaciones se reciben únicamente a través de Trust Wallet.</li>
+                <li>Red admitida: BNB Smart Chain (BEP20). Moneda preferida: USDT.</li>
+                <li>No procesamos pagos dentro de la app ni almacenamos datos de tu billetera.</li>
+                <li>Las donaciones son voluntarias, no reembolsables y no constituyen la compra de un producto o servicio.</li>
+                <li>Debes verificar la red y la dirección antes de enviar; si te equivocas, la transacción podría no llegar y no puede revertirse.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">11. Menores de edad</h2>
               <p>
                 TasaVzla no está dirigida a menores de 13 años y no recopila intencionalmente
                 información de menores. Si eres padre o tutor y crees que tu hijo nos ha proporcionado
@@ -256,7 +288,7 @@ const version = '1.1.0';
             </section>
 
             <section>
-              <h2 class="text-white-primary font-semibold text-lg mb-3">11. Cambios a esta política</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">12. Cambios a esta política</h2>
               <p>
                 Podemos actualizar esta política de privacidad de vez en cuando. La versión más
                 reciente estará siempre disponible dentro de la aplicación o en nuestra landing. Te
@@ -265,7 +297,7 @@ const version = '1.1.0';
             </section>
 
             <section class="border-t border-white/10 pt-10">
-              <h2 class="text-white-primary font-semibold text-lg mb-3">12. Contacto</h2>
+              <h2 class="text-white-primary font-semibold text-lg mb-3">13. Contacto</h2>
               <p>
                 Si tienes preguntas, inquietudes o solicitudes sobre esta política de privacidad,
                 puedes escribirnos a:
