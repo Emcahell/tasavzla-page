@@ -10,6 +10,8 @@ import {
     Wallet,
 } from "@phosphor-icons/react/dist/ssr";
 
+import qr from "/public/Address_Trust_Wallet.jpg";
+
 const walletAddress = "0x70264261Bc626B35ad344C74947651f61aa57F71";
 const trustWalletUrl = "https://trustwallet.com/";
 const network = "BNB Smart Chain (BEP20)";
@@ -157,7 +159,7 @@ const asset = "USDT (preferido)";
                             </div>
                             <p class="w-full flex justify-center mt-4">
                                 <img
-                                    src="/public/Address_Trust_Wallet.jpg"
+                                    src={qr.src}
                                     alt="qr address"
                                     class="w-42 h-42 rounded-lg mt-2"
                                 />
